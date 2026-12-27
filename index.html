@@ -300,7 +300,6 @@
   .pcard h3 bdi{ unicode-bidi: isolate; white-space: nowrap; }
   .pcard-compat{ font-size: 13px; color: var(--ink-soft); line-height: 1.45; margin: 0; }
   .pcard-yield{ font-weight: 600; color: var(--ink); }
-  .compat-more{ color: #0B6BCB; font-weight: 600; text-decoration: underline; cursor: pointer; }
   .pcard-price{ padding: 8px 14px 12px; font-family:'Suez One', serif; font-size: 26px; }
   .pcard-price .pp-cur{ font-family:'Assistant',Arial,sans-serif; font-size:.75em; font-weight:700; margin-inline-start:3px; }
   .pcard-price small{ font-family:'Assistant',sans-serif; font-size: 12px; color: var(--ink-soft); font-weight: 600; }
@@ -1328,15 +1327,7 @@
       setBtn = '<a class="buy buy-set" href="'+waLink(setMsg)+'" target="_blank" rel="noopener" data-set="'+p._i+'" data-sku="'+esc(p.sku||dname(p))+'">לרכישת סט מלא לחץ כאן</a>';
     }
     var sku = p.sku && p.sku !== dname(p) ? '<bdi dir="ltr">'+esc(p.sku)+'</bdi>' : '';
-    var compat = '';
-    if(p.compat){
-      var parts = p.compat.split(', ');
-      if(parts.length > 2){
-        compat = 'מתאים ל: <bdi dir="ltr">'+esc(parts.slice(0,2).join(', '))+'</bdi> <a href="#" class="compat-more" data-full="'+esc(p.compat)+'">ועוד '+(parts.length-2)+' דגמים ▾</a>';
-      } else {
-        compat = 'מתאים ל: <bdi dir="ltr">'+esc(p.compat)+'</bdi>';
-      }
-    }
+    var compat = p.compat ? 'מתאים ל: <bdi dir="ltr">'+esc(p.compat)+'</bdi>' : '';
     return '<article class="pcard" data-i="'+p._i+'">' +
       '<div class="pcard-img">' + (POPULAR.indexOf(p.brand+' '+p.name) !== -1 ? '<span class="pop-badge">&#9733; הנמכר ביותר</span>' : '') + picture(p) + '</div>' +
       '<div class="pcard-body">' +
@@ -1765,12 +1756,6 @@ document.addEventListener('click', function(e){
     b.addEventListener('click', function(){ fq.value = b.getAttribute('data-q'); go(fq.value); });
   });
 })();
-</script>
-<script>
-document.addEventListener('click',function(e){
-  var a=e.target.closest('.compat-more');
-  if(a){ e.preventDefault(); var p=a.closest('.pcard-compat'); p.innerHTML='מתאים ל: <bdi dir="ltr">'+a.getAttribute('data-full')+'</bdi>'+(p.querySelector('.pcard-yield')?'<br>'+p.querySelector('.pcard-yield').outerHTML:''); }
-});
 </script>
 </body>
 </html>
